@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — Alyssa Nickerson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brown-900: #2C1A0E; --brown-800: #4A2C1A; --brown-700: #6B3F26;
+    --brown-600: #8B5A3A; --brown-500: #A67855; --brown-400: #C4986F;
+    --brown-300: #D4B08A; --brown-200: #E4CEB0; --brown-100: #F0E2CC;
+    --cream-200: #F7EFE0; --cream-100: #FBF6EE; --cream-50: #FEFCF9;
+    --text-dark: #2C1A0E; --text-mid: #6B3F26; --text-light: #A67855;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream-50); color: var(--text-dark); }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 4rem;
+    background: rgba(254,252,249,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--brown-200);
+  }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 500; letter-spacing: 0.04em; color: var(--brown-800); text-decoration: none; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.8rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-mid); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--brown-800); }
+
+  .page-header { padding: 12rem 6rem 5rem; background: var(--brown-800); }
+  .page-header .eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brown-400); margin-bottom: 1rem; }
+  .page-header h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 5vw, 4.5rem); font-weight: 300; color: var(--cream-100); line-height: 1.1; }
+  .page-header h1 em { font-style: italic; color: var(--brown-300); }
+
+  .thesis-feature {
+    background: var(--brown-900); padding: 5rem 6rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .thesis-left .badge { display: inline-block; padding: 0.35rem 1rem; background: rgba(196,152,111,0.2); border: 1px solid var(--brown-500); border-radius: 100px; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--brown-400); margin-bottom: 1.5rem; }
+  .thesis-left h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 300; color: var(--cream-100); line-height: 1.2; margin-bottom: 1.5rem; }
+  .thesis-left h2 em { font-style: italic; color: var(--brown-300); }
+  .thesis-left p { font-size: 0.92rem; font-weight: 300; line-height: 1.85; color: var(--brown-300); margin-bottom: 2rem; }
+  .thesis-link { display: inline-block; padding: 0.85rem 2rem; background: var(--brown-500); color: var(--cream-50); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border-radius: 4px; transition: background 0.2s; }
+  .thesis-link:hover { background: var(--brown-400); }
+  .thesis-right { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .thesis-pillar { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 1.5rem; }
+  .thesis-pillar .num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: var(--brown-500); line-height: 1; margin-bottom: 0.5rem; }
+  .thesis-pillar h4 { font-size: 0.85rem; font-weight: 500; color: var(--cream-200); margin-bottom: 0.5rem; }
+  .thesis-pillar p { font-size: 0.75rem; color: var(--brown-400); line-height: 1.6; }
+
+  .projects-grid { padding: 5rem 6rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  .proj-card {
+    background: var(--cream-50); border: 1px solid var(--brown-200); border-radius: 12px;
+    overflow: hidden; transition: border-color 0.2s, transform 0.2s;
+  }
+  .proj-card:hover { border-color: var(--brown-400); transform: translateY(-4px); }
+  .proj-card-header { height: 10px; background: var(--brown-400); }
+  .proj-card-header.accent-1 { background: var(--brown-600); }
+  .proj-card-header.accent-2 { background: var(--brown-400); }
+  .proj-card-header.accent-3 { background: var(--brown-500); }
+  .proj-card-header.accent-4 { background: var(--brown-300); }
+  .proj-card-body { padding: 2rem 2.25rem; }
+  .proj-tag { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--brown-500); margin-bottom: 0.75rem; }
+  .proj-card-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400; color: var(--brown-900); margin-bottom: 0.75rem; line-height: 1.2; }
+  .proj-card-body p { font-size: 0.88rem; font-weight: 300; line-height: 1.8; color: var(--text-mid); margin-bottom: 1.5rem; }
+  .proj-card-footer { padding: 1.25rem 2.25rem; border-top: 1px solid var(--brown-100); display: flex; justify-content: space-between; align-items: center; }
+  .proj-card-footer .tags { display: flex; gap: 0.5rem; }
+  .mini-tag { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.07em; padding: 0.25rem 0.65rem; background: var(--brown-100); color: var(--brown-700); border-radius: 4px; }
+  .view-btn { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brown-600); text-decoration: none; transition: color 0.2s; }
+  .view-btn:hover { color: var(--brown-900); }
+
+  footer { background: var(--cream-100); border-top: 1px solid var(--brown-200); padding: 3rem 6rem; display: flex; justify-content: space-between; align-items: center; }
+  footer p { font-size: 0.8rem; color: var(--text-light); }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { font-size: 0.78rem; color: var(--text-light); text-decoration: none; letter-spacing: 0.08em; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--brown-800); }
+
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Alyssa Nickerson</a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="projects.html" class="active">Projects</a></li>
+    <li><a href="contact.html">Contact</a>
+    <a href="https://www.linkedin.com/in/alyssa-nickerson/" target="_blank">LinkedIn</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <p class="eyebrow">Selected Work</p>
+  <h1>Projects &amp;<br><em>Research.</em></h1>
+</div>
+
+<!-- THESIS FEATURE -->
+<div class="thesis-feature">
+  <div class="thesis-left fade-in">
+    <span class="badge">Plan II Honors Thesis</span>
+    <h2>The case for the <em>generalist</em></h2>
+    <p>The push to "focus early and narrowly" has become an emergent issue — stifling diversity of thought, limiting team innovation, and widening organizational skill gaps. This research destigmatizes diversified passions and demonstrates that breadth of knowledge is a competitive advantage, not a liability.</p>
+    <a href="https://doi.org/10.26153/tsw/60655" target="_blank" class="thesis-link">Read the Full Thesis →</a>
+  </div>
+  <div class="thesis-right fade-in" style="transition-delay:0.2s">
+    <div class="thesis-pillar">
+      <div class="num">1</div>
+      <h4>The Fluid Mind</h4>
+      <p>Navigating the spectrum between breadth and depth</p>
+    </div>
+    <div class="thesis-pillar">
+      <div class="num">2</div>
+      <h4>Architecture of Leadership</h4>
+      <p>Psychological safety builds the strongest teams</p>
+    </div>
+    <div class="thesis-pillar">
+      <div class="num">3</div>
+      <h4>The Translation Effect</h4>
+      <p>Bridging gaps between expertise and impact</p>
+    </div>
+    <div class="thesis-pillar">
+      <div class="num">4</div>
+      <h4>Wicked Navigators</h4>
+      <p>Thriving creatively in times of uncertainty</p>
+    </div>
+    <div class="thesis-pillar" style="grid-column: 1 / -1;">
+      <div class="num">5</div>
+      <h4>The Reskilling Blueprint</h4>
+      <p>Maintaining relevance in an ever-changing, automated world</p>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS GRID -->
+<div class="projects-grid">
+
+  <div class="proj-card fade-in">
+    <div class="proj-card-header accent-1"></div>
+    <div class="proj-card-body">
+      <p class="proj-tag">Startup · Strategy</p>
+      <h3>Abroadly</h3>
+      <p>A platform startup concept designed to connect students worldwide for study abroad coordination. Developed the pitch, business model, and go-to-market strategy for a digital community platform serving an underserved niche in international education.</p>
+    </div>
+    <div class="proj-card-footer">
+      <div class="tags">
+        <span class="mini-tag">Startup</span>
+        <span class="mini-tag">Strategy</span>
+        <span class="mini-tag">EdTech</span>
+      </div>
+      <a href="abroadly_pitch_deck.pdf" target="_blank" class="view-btn">View PDF →</a>
+    </div>
+  </div>
+
+  <div class="proj-card fade-in" style="transition-delay:0.1s">
+    <div class="proj-card-header accent-2"></div>
+    <div class="proj-card-body">
+      <p class="proj-tag">Marketing · Legal · Science</p>
+      <h3>Lemme Debunk</h3>
+      <p>A rigorous biochemical, marketing, and legal analysis of wellness supplement brand "Lemme." Evaluated product ingredient claims against scientific literature and FTC advertising standards, surfacing the gap between wellness marketing and evidence-based practice.</p>
+    </div>
+    <div class="proj-card-footer">
+      <div class="tags">
+        <span class="mini-tag">Marketing</span>
+        <span class="mini-tag">Legal</span>
+        <span class="mini-tag">Analysis</span>
+      </div>
+      <a href="lemme_debunk.pdf" target="_blank" class="view-btn">View PDF →</a>
+    </div>
+  </div>
+
+  <div class="proj-card fade-in" style="transition-delay:0.2s">
+    <div class="proj-card-header accent-3"></div>
+    <div class="proj-card-body">
+      <p class="proj-tag">Finance · International</p>
+      <h3>FDI Pitch: Ireland & AMC Theatres</h3>
+      <p>A foreign direct investment pitch making the case for Ireland as a strategic expansion market for AMC Theatres. Combined macroeconomic analysis, competitive landscape research, and financial modeling to build a compelling cross-border investment narrative.</p>
+    </div>
+    <div class="proj-card-footer">
+      <div class="tags">
+        <span class="mini-tag">Finance</span>
+        <span class="mini-tag">Global Strategy</span>
+        <span class="mini-tag">FDI</span>
+      </div>
+      <a href="ireland_amc_pitch.pdf" target="_blank" class="view-btn">View PDF →</a>
+    </div>
+  </div>
+
+  <div class="proj-card fade-in" style="transition-delay:0.3s">
+    <div class="proj-card-header accent-4"></div>
+    <div class="proj-card-body">
+      <p class="proj-tag">Business · Academic</p>
+      <h3>Crisis Management in Family Firms</h3>
+      <p>An academic paper exploring crisis response dynamics and resiliency in family-owned enterprises. Compares Chick-fil-A and Wendy's through qualitative case analysis and a proposed quantitative T-test model — arguing that familial bonds are a competitive advantage in crisis resilience.</p>
+    </div>
+    <div class="proj-card-footer">
+      <div class="tags">
+        <span class="mini-tag">Family Business</span>
+        <span class="mini-tag">Crisis Management</span>
+        <span class="mini-tag">Research</span>
+      </div>
+      <a href="family_business_crisis_paper.pdf" target="_blank" class="view-btn">View PDF →</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2025 Alyssa Nickerson</p>
+  <div class="footer-links">
+    <a href="about.html">About</a>
+    <a href="experience.html">Experience</a>
+    <a href="projects.html">Projects</a>
+    <a href="contact.html">Contact</a>
+    <a href="https://www.linkedin.com/in/alyssa-nickerson/" target="_blank">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

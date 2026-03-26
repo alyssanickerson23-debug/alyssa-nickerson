@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Alyssa Nickerson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brown-900: #2C1A0E; --brown-800: #4A2C1A; --brown-700: #6B3F26;
+    --brown-600: #8B5A3A; --brown-500: #A67855; --brown-400: #C4986F;
+    --brown-300: #D4B08A; --brown-200: #E4CEB0; --brown-100: #F0E2CC;
+    --cream-200: #F7EFE0; --cream-100: #FBF6EE; --cream-50: #FEFCF9;
+    --text-dark: #2C1A0E; --text-mid: #6B3F26; --text-light: #A67855;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream-50); color: var(--text-dark); min-height: 100vh; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 4rem;
+    background: rgba(254,252,249,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--brown-200);
+  }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 500; letter-spacing: 0.04em; color: var(--brown-800); text-decoration: none; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.8rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-mid); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--brown-800); }
+
+  .contact-layout {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .contact-left {
+    background: var(--brown-900);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 7rem 5rem 7rem 6rem;
+    position: relative; overflow: hidden;
+  }
+  .contact-bg-text {
+    position: absolute; bottom: -3rem; left: -1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18rem; font-weight: 300; line-height: 1;
+    color: rgba(255,255,255,0.03); pointer-events: none; user-select: none;
+  }
+  .contact-left .eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brown-400); margin-bottom: 1.5rem; }
+  .contact-left h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 4vw, 4rem); font-weight: 300; color: var(--cream-100); line-height: 1.1; margin-bottom: 2rem; }
+  .contact-left h1 em { font-style: italic; color: var(--brown-300); }
+  .contact-left p { font-size: 0.95rem; font-weight: 300; line-height: 1.85; color: var(--brown-300); max-width: 380px; margin-bottom: 3rem; }
+
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; position: relative; z-index: 1; }
+  .contact-info-item { display: flex; flex-direction: column; gap: 0.25rem; }
+  .contact-info-item .label { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brown-500); }
+  .contact-info-item a, .contact-info-item span { font-size: 1rem; color: var(--cream-200); text-decoration: none; transition: color 0.2s; }
+  .contact-info-item a:hover { color: var(--brown-300); }
+
+  .contact-right {
+    background: var(--cream-100);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 7rem 6rem 7rem 5rem;
+  }
+  .contact-right h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 400; color: var(--brown-900); margin-bottom: 0.75rem; }
+  .contact-right .subtitle { font-size: 0.88rem; color: var(--text-light); margin-bottom: 3rem; line-height: 1.6; }
+
+  .form-group { margin-bottom: 1.75rem; }
+  .form-group label { display: block; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--brown-600); margin-bottom: 0.6rem; }
+  .form-group input, .form-group textarea {
+    width: 100%; padding: 0.85rem 1rem;
+    background: var(--cream-50); border: 1px solid var(--brown-200);
+    border-radius: 6px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem; color: var(--text-dark);
+    transition: border-color 0.2s; outline: none;
+    appearance: none;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--brown-500); }
+  .form-group textarea { height: 130px; resize: vertical; }
+  .submit-btn {
+    width: 100%; padding: 1rem;
+    background: var(--brown-800); color: var(--cream-100);
+    border: none; border-radius: 6px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.82rem;
+    font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase;
+    transition: background 0.2s;
+  }
+  .submit-btn:hover { background: var(--brown-900); }
+
+  .success-msg { display: none; text-align: center; padding: 2rem; color: var(--brown-700); }
+  .success-msg h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 400; margin-bottom: 0.5rem; }
+  .success-msg p { font-size: 0.88rem; }
+
+  footer { background: var(--cream-100); border-top: 1px solid var(--brown-200); padding: 3rem 6rem; display: flex; justify-content: space-between; align-items: center; }
+  footer p { font-size: 0.8rem; color: var(--text-light); }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { font-size: 0.78rem; color: var(--text-light); text-decoration: none; letter-spacing: 0.08em; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--brown-800); }
+
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Alyssa Nickerson</a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="contact-layout">
+  <div class="contact-left">
+    <p class="eyebrow">Get in Touch</p>
+    <h1>Let's <em>connect.</em></h1>
+    <p>Whether you're interested in my work, want to collaborate, or just want to say hello — I'd love to hear from you.</p>
+    <div class="contact-info">
+      <div class="contact-info-item">
+        <span class="label">Email</span>
+        <a href="/cdn-cgi/l/email-protection#f0919c898383919e99939b9582839f9ec0c2b0979d91999cde939f9d"><span class="__cf_email__" data-cfemail="1475786d6767757a7d777f7166677b7a2426547379757d783a777b79">[email&#160;protected]</span></a>
+      </div>
+      <div class="contact-info-item">
+        <span class="label">Phone</span>
+        <span>(817) 657-7208</span>
+      </div>
+      <div class="contact-info-item">
+        <span class="label">Based in</span>
+        <span>Austin, Texas</span>
+      </div>
+      <div class="contact-info-item">
+        <span class="label">LinkedIn</span>
+        <a href="https://www.linkedin.com/in/alyssa-nickerson/" target="_blank">View Profile →</a>
+      </div>
+    </div>
+    <div class="contact-bg-text">AN</div>
+  </div>
+
+  <div class="contact-right fade-in">
+    <h2>Send a message</h2>
+    <p class="subtitle">Fill out the form below and I'll get back to you as soon as I can.</p>
+
+    <div id="contact-form">
+      <div class="form-group">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="Jane Smith">
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="jane@example.com">
+      </div>
+      <div class="form-group">
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" placeholder="What's this about?">
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Tell me what's on your mind..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="handleSubmit()">Send Message</button>
+    </div>
+
+    <div class="success-msg" id="success-msg">
+      <h3>Message sent!</h3>
+      <p>Thanks for reaching out. I'll be in touch soon.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 Alyssa Nickerson</p>
+  <div class="footer-links">
+    <a href="about.html">About</a>
+    <a href="experience.html">Experience</a>
+    <a href="projects.html">Projects</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  function handleSubmit() {
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
+    if (!name || !email || !message) { alert('Please fill in your name, email, and message.'); return; }
+    document.getElementById('contact-form').style.display = 'none';
+    document.getElementById('success-msg').style.display = 'block';
+  }
+
+  con

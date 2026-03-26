@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Alyssa Nickerson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brown-900: #2C1A0E; --brown-800: #4A2C1A; --brown-700: #6B3F26;
+    --brown-600: #8B5A3A; --brown-500: #A67855; --brown-400: #C4986F;
+    --brown-300: #D4B08A; --brown-200: #E4CEB0; --brown-100: #F0E2CC;
+    --cream-200: #F7EFE0; --cream-100: #FBF6EE; --cream-50: #FEFCF9;
+    --text-dark: #2C1A0E; --text-mid: #6B3F26; --text-light: #A67855;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream-50); color: var(--text-dark); }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 4rem;
+    background: rgba(254,252,249,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--brown-200);
+  }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 500; letter-spacing: 0.04em; color: var(--brown-800); text-decoration: none; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.8rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-mid); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--brown-800); }
+
+  .page-header {
+    padding: 12rem 6rem 5rem;
+    background: var(--brown-900);
+  }
+  .page-header .eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brown-400); margin-bottom: 1rem; }
+  .page-header h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 5vw, 4.5rem); font-weight: 300; color: var(--cream-100); line-height: 1.1; }
+  .page-header h1 em { font-style: italic; color: var(--brown-300); }
+
+  .about-body {
+    display: grid; grid-template-columns: 3fr 2fr; gap: 5rem;
+    padding: 6rem 6rem; background: var(--cream-50);
+  }
+  .about-main p {
+    font-size: 1.05rem; font-weight: 300; line-height: 1.95;
+    color: var(--text-mid); margin-bottom: 1.75rem;
+  }
+  .about-main .lead {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400; line-height: 1.5;
+    color: var(--brown-800); margin-bottom: 2rem;
+  }
+
+  .about-sidebar { padding-top: 0.5rem; }
+  .sidebar-block { margin-bottom: 3rem; }
+  .sidebar-block h3 { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brown-500); margin-bottom: 1.25rem; }
+  .sidebar-item { border-bottom: 1px solid var(--brown-200); padding: 0.9rem 0; }
+  .sidebar-item:last-child { border-bottom: none; }
+  .sidebar-item h4 { font-size: 0.9rem; font-weight: 500; color: var(--brown-900); margin-bottom: 0.2rem; }
+  .sidebar-item p { font-size: 0.8rem; color: var(--text-light); }
+
+  .thesis-callout {
+    background: var(--brown-100); border-left: 3px solid var(--brown-500);
+    border-radius: 0 10px 10px 0; padding: 2rem 2.5rem; margin: 3rem 0;
+  }
+  .thesis-callout h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400; color: var(--brown-900); margin-bottom: 0.75rem; }
+  .thesis-callout p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.75; margin-bottom: 1rem; }
+  .thesis-link { display: inline-block; padding: 0.65rem 1.5rem; background: var(--brown-800); color: var(--cream-100); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border-radius: 4px; transition: background 0.2s; }
+  .thesis-link:hover { background: var(--brown-900); }
+
+  .interests-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 5rem 6rem; background: var(--cream-100); }
+  .interest-card { background: var(--cream-50); border: 1px solid var(--brown-200); border-radius: 10px; padding: 1.75rem; }
+  .interest-card .icon { font-size: 1.5rem; margin-bottom: 1rem; }
+  .interest-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; color: var(--brown-900); margin-bottom: 0.5rem; }
+  .interest-card p { font-size: 0.82rem; color: var(--text-light); line-height: 1.6; }
+  .interests-heading { grid-column: 1 / -1; }
+  .interests-heading .section-label { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brown-500); margin-bottom: 0.75rem; }
+  .interests-heading h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 300; color: var(--brown-900); }
+  .interests-heading h2 em { font-style: italic; color: var(--brown-600); }
+
+  footer { background: var(--cream-100); border-top: 1px solid var(--brown-200); padding: 3rem 6rem; display: flex; justify-content: space-between; align-items: center; }
+  footer p { font-size: 0.8rem; color: var(--text-light); }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { font-size: 0.78rem; color: var(--text-light); text-decoration: none; letter-spacing: 0.08em; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--brown-800); }
+
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  .about-photo-wrap {
+    position: relative; border-radius: 14px; overflow: hidden;
+    aspect-ratio: 3/4; max-width: 420px;
+  }
+  .about-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+  .about-photo-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 1.25rem 1.5rem;
+    background: linear-gradient(to top, rgba(44,26,14,0.7) 0%, transparent 100%);
+    color: var(--cream-100); font-size: 0.78rem; letter-spacing: 0.06em;
+  }
+
+  .thesis-graphic-wrap {
+    margin: 2.5rem 0;
+    border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--brown-200);
+  }
+  .thesis-graphic-wrap img { width: 100%; display: block; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Alyssa Nickerson</a>
+  <ul class="nav-links">
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html">Contact</a>
+    <a href="https://www.linkedin.com/in/alyssa-nickerson/" target="_blank">LinkedIn</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <p class="eyebrow">About Me</p>
+  <h1>Ambitious<br><em>Generalist.</em></h1>
+</div>
+
+<div class="about-body">
+  <div class="about-main fade-in">
+    <p class="lead">"Innovation happens when different perspectives meet."</p>
+    <p>I'm a Government & Public Services Business Analyst at Deloitte Consulting and a 2025 graduate of the McCombs School of Business and the Plan II Honors Program with a History minor at The University of Texas at Austin.</p>
+    <p>I've always seen myself as an ambitious generalist — someone who loves connecting ideas, people, and disciplines to solve problems in creative and strategic ways. My experiences in consulting, public service, and cross-functional research have taught me the value of versatility and the impact that thoughtful communication and strong teams can have on any organization.</p>
+    <p>Whether I'm designing a deck, streamlining a process, or helping a client navigate something complex, I'm energized by work that blends structure with imagination.</p>
+
+    <div class="thesis-callout">
+      <h3>Plan II Honors Thesis</h3>
+      <p>My thesis explored the tension between hyperspecialization and generalist thinking in corporate teams. The research argues that an individual's breadth of knowledge should be seen as a competitive advantage — not a liability — and examines how cognitive diversity drives team innovation and resilience in complex environments.</p>
+      <div class="thesis-graphic-wrap">
+        <img src="thesis_graphic.png" alt="Thesis framework: The Fluid Mind, Architecture of Leadership, Translation Effect, Wicked Navigators, Reskilling Blueprint">
+      </div>
+      <a href="https://doi.org/10.26153/tsw/60655" target="_blank" class="thesis-link">Read the Full Thesis →</a>
+    </div>
+
+    <p>Professionally, I'm most interested in strategy, organizational behavior, cognitive diversity, marketing, and process improvement — especially in sectors tied to intelligence, justice, and media and entertainment.</p>
+    <p>At my core, I'm driven by curiosity, collaboration, and the belief that meaningful work is the kind that helps people, teams, and systems thrive.</p>
+  </div>
+
+  <div class="about-sidebar fade-in" style="transition-delay:0.2s">
+    <div class="about-photo-wrap" style="margin-bottom: 2.5rem;">
+      <img src="photo_about.jpg" alt="Alyssa Nickerson">
+      <p class="about-photo-caption">UT Austin · Class of 2025</p>
+    </div>
+    <div class="sidebar-block">
+      <h3>Education</h3>
+      <div class="sidebar-item">
+        <h4>University of Texas at Austin</h4>
+        <p>McCombs School of Business · Plan II Honors Program · History Minor · Class of 2025</p>
+      </div>
+    </div>
+    <div class="sidebar-block">
+      <h3>Currently</h3>
+      <div class="sidebar-item">
+        <h4>Deloitte Consulting</h4>
+        <p>Business Analyst · Government & Public Services</p>
+      </div>
+    </div>
+    <div class="sidebar-block">
+      <h3>Focus Areas</h3>
+      <div class="sidebar-item"><h4>Strategy</h4></div>
+      <div class="sidebar-item"><h4>Organizational Behavior</h4></div>
+      <div class="sidebar-item"><h4>Cognitive Diversity</h4></div>
+      <div class="sidebar-item"><h4>Process Improvement</h4></div>
+      <div class="sidebar-item"><h4>Media & Entertainment</h4></div>
+    </div>
+  </div>
+</div>
+
+<div class="interests-grid">
+  <div class="interests-heading fade-in">
+    <p class="section-label">What drives me</p>
+    <h2>Professional <em>interests</em></h2>
+  </div>
+  <div class="interest-card fade-in">
+    <h4>Intelligence & Justice</h4>
+    <p>Drawn to sectors where analytical rigor meets real public impact — policy, security, and systems change.</p>
+  </div>
+  <div class="interest-card fade-in" style="transition-delay:0.1s">
+    <h4>Media & Entertainment</h4>
+    <p>Fascinated by the intersection of culture, business, and storytelling — from music publishing to film strategy.</p>
+  </div>
+  <div class="interest-card fade-in" style="transition-delay:0.2s">
+    <h4>Organizational Design</h4>
+    <p>Passionate about how teams are structured, how talent is developed, and how cultures enable — or stifle — innovation.</p>
+  </div>
+  <div class="interest-card fade-in" style="transition-delay:0.3s">
+    <h4>Strategic Communication</h4>
+    <p>Believe that the ability to make complexity accessible is one of the most underrated skills in business.</p>
+  </div>
+  <div class="interest-card fade-in" style="transition-delay:0.4s">
+    <h4>Cognitive Diversity</h4>
+    <p>My thesis subject — and a lifelong conviction that breadth of thought is a competitive edge, not a liability.</p>
+  </div>
+  <div class="interest-card fade-in" style="transition-delay:0.5s">
+    <h4>Public Service</h4>
+    <p>Government and civic institutions are where strategy meets human stakes — a space I find endlessly compelling.</p>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 Alyssa Nickerson</p>
+  <div class="footer-links">
+    <a href="about.html">About</a>
+    <a href="experience.html">Experience</a>
+    <a href="projects.html">Projects</a>
+    <a href="contact.html">Contact</a>
+    <a href="https://www.linkedin.com/in/alyssa-nickerson/" target="_blank">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

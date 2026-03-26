@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alyssa Nickerson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brown-900: #2C1A0E;
+    --brown-800: #4A2C1A;
+    --brown-700: #6B3F26;
+    --brown-600: #8B5A3A;
+    --brown-500: #A67855;
+    --brown-400: #C4986F;
+    --brown-300: #D4B08A;
+    --brown-200: #E4CEB0;
+    --brown-100: #F0E2CC;
+    --cream-200: #F7EFE0;
+    --cream-100: #FBF6EE;
+    --cream-50:  #FEFCF9;
+    --text-dark: #2C1A0E;
+    --text-mid:  #6B3F26;
+    --text-light: #A67855;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream-50);
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 4rem;
+    background: rgba(254,252,249,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--brown-200);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 500; letter-spacing: 0.04em;
+    color: var(--brown-800); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem; font-weight: 400; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-mid); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--brown-800); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 6rem;
+    background: var(--cream-50);
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem; font-weight: 400; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--brown-500);
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300; line-height: 1.05;
+    color: var(--brown-900); margin-bottom: 2rem;
+  }
+  .hero-name em { font-style: italic; color: var(--brown-600); }
+  .hero-tagline {
+    font-size: 1rem; font-weight: 300; line-height: 1.8;
+    color: var(--text-mid); max-width: 420px; margin-bottom: 3rem;
+  }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 3rem; }
+  .pill {
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--brown-300); border-radius: 100px;
+    color: var(--brown-700); background: transparent;
+  }
+  .hero-cta { display: flex; gap: 1rem; align-items: center; }
+  .btn-primary {
+    display: inline-block; padding: 0.85rem 2rem;
+    background: var(--brown-800); color: var(--cream-100);
+    font-size: 0.8rem; font-weight: 400; letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none;
+    border-radius: 4px; transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--brown-900); }
+  .btn-secondary {
+    display: inline-block; padding: 0.85rem 2rem;
+    border: 1px solid var(--brown-400); color: var(--brown-700);
+    font-size: 0.8rem; font-weight: 400; letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none;
+    border-radius: 4px; transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--brown-700); color: var(--brown-900); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    background: var(--brown-100);
+  }
+  .hero-right img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center top;
+  }
+  .hero-right-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(44,26,14,0.55) 0%, rgba(44,26,14,0.1) 55%, transparent 100%);
+  }
+  .hero-right-cards {
+    position: absolute; bottom: 2.5rem; left: 2rem; right: 2rem;
+    display: flex; flex-direction: column; gap: 0.75rem;
+  }
+  .hero-stat-card {
+    background: rgba(254,252,249,0.88);
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    padding: 1rem 1.5rem;
+    border: 1px solid rgba(228,206,176,0.6);
+  }
+  .hero-stat-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 400; color: var(--brown-900);
+    margin-bottom: 0.15rem;
+  }
+  .hero-stat-card p {
+    font-size: 0.75rem; color: var(--text-light); letter-spacing: 0.04em;
+  }
+
+  /* SECTION COMMONS */
+  section { padding: 7rem 6rem; }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--brown-500); margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 300; line-height: 1.1;
+    color: var(--brown-900); margin-bottom: 3rem;
+  }
+  .section-title em { font-style: italic; color: var(--brown-600); }
+
+  /* ABOUT PREVIEW */
+  .about-preview {
+    background: var(--cream-100);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+    align-items: center;
+  }
+  .about-text p {
+    font-size: 1.05rem; font-weight: 300; line-height: 1.9;
+    color: var(--text-mid); margin-bottom: 1.5rem;
+  }
+  .about-values { display: flex; flex-direction: column; gap: 1.5rem; }
+  .value-item { border-left: 2px solid var(--brown-400); padding-left: 1.25rem; }
+  .value-item h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 500; color: var(--brown-800); margin-bottom: 0.25rem;
+  }
+  .value-item p { font-size: 0.85rem; color: var(--text-light); line-height: 1.6; }
+
+  /* EXPERIENCE PREVIEW */
+  .exp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .exp-card {
+    background: var(--cream-50); border: 1px solid var(--brown-200); border-radius: 10px;
+    padding: 1.75rem 1.5rem; transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer; text-decoration: none; display: block;
+  }
+  .exp-card:hover { border-color: var(--brown-500); transform: translateY(-3px); }
+  .exp-card-role {
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--brown-500); margin-bottom: 0.6rem;
+  }
+  .exp-card-company {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 400; color: var(--brown-900); margin-bottom: 0.5rem;
+  }
+  .exp-card-date { font-size: 0.78rem; color: var(--text-light); }
+
+  /* PROJECTS PREVIEW */
+  .projects-preview { background: var(--brown-900); }
+  .projects-preview .section-label { color: var(--brown-400); }
+  .projects-preview .section-title { color: var(--cream-100); }
+  .projects-preview .section-title em { color: var(--brown-300); }
+  .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .proj-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px; padding: 2.5rem;
+    text-decoration: none; display: block;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .proj-card:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); }
+  .proj-tag {
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--brown-400); margin-bottom: 1rem;
+  }
+  .proj-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400; color: var(--cream-100); margin-bottom: 0.75rem;
+  }
+  .proj-card p { font-size: 0.85rem; color: var(--brown-300); line-height: 1.7; }
+  .proj-arrow {
+    display: inline-block; margin-top: 1.5rem;
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--brown-400);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--cream-100); border-top: 1px solid var(--brown-200);
+    padding: 3rem 6rem; display: flex; justify-content: space-between; align-items: center;
+  }
+  footer p { font-size: 0.8rem; color: var(--text-light); }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    font-size: 0.78rem; color: var(--text-light); text-decoration: none;
+    letter-spacing: 0.08em; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--brown-800); }
+
+  /* FADE IN */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Alyssa Nickerson</a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Business Analyst · Deloitte Consulting</p>
+    <h1 class="hero-name">Alyssa<br><em>Nickerson</em></h1>
+    <p class="hero-tagline">Versatile generalist. Creative thinker. Connecting ideas, people, and disciplines to solve problems that matter.</p>
+    <div class="hero-pills">
+      <span class="pill">Strategy</span>
+      <span class="pill">Org Behavior</span>
+      <span class="pill">Process Improvement</span>
+      <span class="pill">Public Service</span>
+      <span class="pill">Media & Entertainment</span>
+    </div>
+    <div class="hero-cta">
+      <a href="about.html" class="btn-primary">About Me</a>
+      <a href="contact.html" class="btn-secondary">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="photo_hero.jpg" alt="Alyssa Nickerson at UT Austin graduation">
+    <div class="hero-right-overlay"></div>
+    <div class="hero-right-cards">
+      <div class="hero-stat-card fade-in">
+        <h3>UT Austin</h3>
+        <p>McCombs School of Business · Plan II Honors · Class of 2025</p>
+      </div>
+      <div class="hero-stat-card fade-in" style="transition-delay:0.15s">
+        <h3>Deloitte</h3>
+        <p>Government & Public Services · Business Analyst</p>
+      </div>
+      <div class="hero-stat-card fade-in" style="transition-delay:0.3s">
+        <h3>Thesis</h3>
+        <p>Generalists vs. Specialists · Cognitive Diversity in Teams</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT PREVIEW -->
+<section class="about-preview">
+  <div class="about-text fade-in">
+    <p class="section-label">About</p>
+    <h2 class="section-title">Breadth as a<br><em>competitive advantage</em></h2>
+    <p>I'm a 2025 graduate of the McCombs School of Business and the Plan II Honors Program at UT Austin, now working as a Business Analyst in Deloitte's Government & Public Services practice.</p>
+    <p>My work blends structure with imagination — whether I'm designing a strategy deck, streamlining a process, or helping a client navigate complexity.</p>
+    <a href="about.html" class="btn-secondary" style="display:inline-block; margin-top:1rem;">Read more</a>
+  </div>
+  <div class="about-values fade-in" style="transition-delay:0.2s">
+    <div class="value-item">
+      <h4>Curiosity</h4>
+      <p>Drawn to problems that cross disciplines — from intelligence to media and entertainment.</p>
+    </div>
+    <div class="value-item">
+      <h4>Collaboration</h4>
+      <p>Believe that innovation happens when different perspectives meet at the table.</p>
+    </div>
+    <div class="value-item">
+      <h4>Continuous Growth</h4>
+      <p>Constant learner — my Plan II thesis explored why generalists thrive in complex environments.</p>
+    </div>
+    <div class="value-item">
+      <h4>Human-Centered Impact</h4>
+      <p>Energized by work that makes real, tangible differences for people and teams.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE PREVIEW -->
+<section style="padding: 7rem 6rem; background: var(--cream-50);">
+  <p class="section-label fade-in">Experience</p>
+  <h2 class="section-title fade-in">Where I've <em>worked</em></h2>
+  <div class="exp-grid">
+    <a href="experience.html" class="exp-card fade-in">
+      <p class="exp-card-role">Current</p>
+      <h3 class="exp-card-company">Deloitte</h3>
+      <p class="exp-card-date">Business Analyst · Gov & Public Services</p>
+    </a>
+    <a href="experience.html" class="exp-card fade-in" style="transition-delay:0.1s">
+      <p class="exp-card-role">Internship</p>
+      <h3 class="exp-card-company">Sony Music</h3>
+      <p class="exp-card-date">Publishing · Music Industry</p>
+    </a>
+    <a href="experience.html" class="exp-card fade-in" style="transition-delay:0.2s">
+      <p class="exp-card-role">Consulting</p>
+      <h3 class="exp-card-company">Long Game</h3>
+      <p class="exp-card-date">Long Game Consulting</p>
+    </a>
+    <a href="experience.html" class="exp-card fade-in" style="transition-delay:0.3s">
+      <p class="exp-card-role">Public Service</p>
+      <h3 class="exp-card-company">TX Senate</h3>
+      <p class="exp-card-date">Senate of Texas</p>
+    </a>
+  </div>
+</section>
+
+<!-- PROJECTS PREVIEW -->
+<section class="projects-preview" style="padding: 7rem 6rem;">
+  <p class="section-label fade-in">Projects</p>
+  <h2 class="section-title fade-in">Selected <em>work</em></h2>
+  <div class="proj-grid">
+    <a href="projects.html" class="proj-card fade-in">
+      <p class="proj-tag">Startup · Strategy</p>
+      <h3>Abroadly</h3>
+      <p>A platform concept to connect students across the world for study abroad coordination and community.</p>
+      <span class="proj-arrow">View project →</span>
+    </a>
+    <a href="projects.html" class="proj-card fade-in" style="transition-delay:0.1s">
+      <p class="proj-tag">Marketing · Legal</p>
+      <h3>Lemme Debunk</h3>
+      <p>A biochemical marketing and legal analysis of wellness supplement claims.</p>
+      <span class="proj-arrow">View project →</span>
+    </a>
+    <a href="projects.html" class="proj-card fade-in" style="transition-delay:0.2s">
+      <p class="proj-tag">Finance · Global</p>
+      <h3>FDI Pitch: Ireland & AMC</h3>
+      <p>Foreign direct investment pitch exploring Ireland as a strategic market for AMC Theatres.</p>
+      <span class="proj-arrow">View project →</span>
+    </a>
+    <a href="projects.html" class="proj-card fade-in" style="transition-delay:0.3s">
+      <p class="proj-tag">Sports · Strategy</p>
+      <h3>Terror at the Gates</h3>
+      <p>A modernization initiative proposal for University of Texas football operations.</p>
+      <span class="proj-arrow">View project →</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Alyssa Nickerson</p>
+  <div class="footer-links">
+    <a href="about.html">About</a>
+    <a href="experience.html">Experience</a>
+    <a href="projects.html">Projects</a>
+    <a href="contact.html">Contact</a>
+    <a href="https://www.linkedin.com/in/alyssa-nickerson/" target="_blank">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    if (a.getAttribute('href') === currentPage) a.classList.add('active');
+  });
+</script>
+</body>
+</html>
